@@ -1,0 +1,9 @@
+{
+  "id": "obsidian-plugin",
+  "name": "Obsidian Plugin",
+  "version": "1.0.0",
+  "minAppVersion": "1.5.7",
+  "description": "A new Obsidian plugin",
+  "author": "Qihui Sun",
+  "isDesktopOnly": false
+}
