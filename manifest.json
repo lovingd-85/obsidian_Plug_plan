@@ -1,6 +1,6 @@
 {
-  "id": "obsidian-plugin",
-  "name": "Obsidian Plugin",
+  "id": "task-board",
+  "name": "Task Board",
   "version": "1.0.0",
   "minAppVersion": "1.5.7",
   "description": "A new Obsidian plugin",

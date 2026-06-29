@@ -1,0 +1,355 @@
+/* Task Board 看板样式 —— 整体美化 */
+
+/* ===== 画布 ===== */
+.task-board {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background:
+    radial-gradient(circle at 1px 1px, var(--background-modifier-border) 1px, transparent 0)
+      0 0 / 24px 24px,
+    var(--background-secondary);
+}
+
+/* 顶部工具栏 */
+.task-board-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: var(--background-primary);
+  border-bottom: 1px solid var(--background-modifier-border);
+  backdrop-filter: blur(6px);
+}
+
+.task-board-toolbar button {
+  cursor: pointer;
+  padding: 4px 12px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 6px;
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+  font-size: var(--font-ui-small);
+  transition: filter 0.15s ease;
+}
+.task-board-toolbar button:hover {
+  filter: brightness(1.08);
+}
+
+/* ===== 浮动 Block ===== */
+.task-board-block {
+  position: absolute;
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 1;
+  transition: box-shadow 0.15s ease;
+}
+.task-board-block:hover {
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+}
+.task-board-block.dragging {
+  z-index: 100;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+  opacity: 0.96;
+  transition: none;
+  cursor: grabbing;
+}
+
+/* Block 标题栏(拖拽手柄) */
+.tb-block-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  padding: 9px 12px;
+  background: linear-gradient(
+    180deg,
+    var(--background-secondary-alt) 0%,
+    var(--background-secondary) 100%
+  );
+  border-bottom: 1px solid var(--background-modifier-border);
+  cursor: grab;
+  user-select: none;
+  font-weight: 600;
+}
+.tb-block-header:active {
+  cursor: grabbing;
+}
+.tb-block-title {
+  flex: 1;
+  background: transparent;
+  border: none;
+  font-weight: 600;
+  font-size: var(--font-ui-medium);
+  color: var(--text-normal);
+  cursor: text;
+}
+.tb-block-title:focus {
+  outline: 2px solid var(--interactive-accent);
+  outline-offset: 1px;
+  border-radius: 4px;
+}
+
+/* 任务列表 */
+.tb-block-tasks {
+  flex: 0 1 auto;
+  padding: 8px 10px;
+}
+
+/* ===== 任务行(竖直居中) ===== */
+.tb-task-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 6px;
+  border-radius: 6px;
+  transition: background 0.12s ease;
+}
+.tb-task-row:hover {
+  background: var(--background-modifier-hover);
+}
+.tb-task-row.tb-task-overdue {
+  box-shadow: inset 3px 0 0 var(--text-error);
+}
+
+.tb-task-checkbox {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  accent-color: var(--interactive-accent);
+}
+
+/* 任务内容列(文本 + 行内徽章,居中) */
+.tb-task-content {
+  flex: 1 1 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.tb-task-text {
+  flex: 1 1 auto;
+  cursor: text;
+  word-break: break-word;
+  line-height: 1.4;
+}
+.tb-task-text[contenteditable="true"]:focus {
+  outline: 1px solid var(--interactive-accent);
+  border-radius: 3px;
+  background: var(--background-secondary);
+}
+
+/* 优先级色条 */
+.tb-prio-bar {
+  flex-shrink: 0;
+  width: 4px;
+  height: 1.2em;
+  border-radius: 2px;
+}
+.tb-prio-bar.tb-prio-low {
+  background: var(--color-blue, #4a90d9);
+}
+.tb-prio-bar.tb-prio-medium {
+  background: var(--color-orange, #d99a4a);
+}
+.tb-prio-bar.tb-prio-high {
+  background: var(--color-red, #d94a4a);
+}
+
+/* 行内徽章 */
+.tb-badge {
+  flex-shrink: 0;
+  padding: 1px 7px;
+  border-radius: 9px;
+  border: 1px solid var(--background-modifier-border);
+  white-space: nowrap;
+  font-size: var(--font-ui-smaller);
+  color: var(--text-muted);
+  background: var(--background-secondary);
+}
+.tb-badge-overdue {
+  color: var(--text-error);
+  border-color: var(--text-error);
+  background: var(--background-modifier-error, rgba(255, 0, 0, 0.05));
+}
+.tb-badge-quant {
+  color: var(--text-muted);
+}
+.tb-badge-quant-met {
+  color: var(--text-success, var(--interactive-accent));
+  border-color: var(--text-success, var(--interactive-accent));
+  font-weight: 600;
+}
+
+/* 操作按钮(⚙ ✕ 等) */
+.tb-task-action {
+  flex-shrink: 0;
+  cursor: pointer;
+  padding: 1px 6px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  border-radius: 4px;
+  font-size: var(--font-ui-small);
+  opacity: 0;
+  transition: opacity 0.12s ease, background 0.12s ease;
+}
+.tb-task-row:hover .tb-task-action {
+  opacity: 0.65;
+}
+.tb-task-action:hover {
+  opacity: 1 !important;
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+/* 量化计数按钮 */
+.tb-count-btn {
+  flex-shrink: 0;
+  cursor: pointer;
+  padding: 2px 8px;
+  border: 1px solid var(--interactive-accent);
+  border-radius: 6px;
+  background: var(--background-primary);
+  color: var(--interactive-accent);
+  font-size: var(--font-ui-smaller);
+  font-weight: 600;
+  transition: all 0.12s ease;
+}
+.tb-count-btn:not(:disabled):hover {
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+}
+.tb-count-btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+  border-color: var(--background-modifier-border);
+  color: var(--text-muted);
+}
+
+/* 子任务列表 */
+.tb-subtask-list {
+  margin-left: 22px;
+  border-left: 2px dashed var(--background-modifier-border);
+  padding-left: 6px;
+}
+
+/* Block 底部新建任务按钮 */
+.tb-block-new-task {
+  flex-shrink: 0;
+  box-sizing: border-box;
+  width: calc(100% - 20px);
+  margin: 4px 10px 10px;
+  padding: 6px;
+  cursor: pointer;
+  border: 1px dashed var(--background-modifier-border);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+  transition: all 0.12s ease;
+}
+.tb-block-new-task:hover {
+  border-color: var(--interactive-accent);
+  color: var(--interactive-accent);
+  background: var(--background-modifier-hover);
+}
+
+/* 右下角宽度调整手柄 */
+.tb-resize-handle {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 16px;
+  height: 16px;
+  z-index: 5;
+  cursor: nwse-resize;
+  background: linear-gradient(
+    135deg,
+    transparent 0%,
+    transparent 45%,
+    var(--background-modifier-border) 45%,
+    var(--background-modifier-border) 55%,
+    transparent 55%,
+    transparent 70%,
+    var(--background-modifier-border) 70%,
+    var(--background-modifier-border) 80%,
+    transparent 80%
+  );
+  border-bottom-right-radius: 12px;
+}
+.tb-resize-handle:hover {
+  background-color: var(--interactive-accent);
+}
+
+/* ===== 属性弹窗内的日期/时间选择器 ===== */
+.tb-start-date,
+.tb-due-date,
+.tb-start-time,
+.tb-due-time {
+  margin-left: 6px;
+  padding: 3px 8px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 6px;
+  background: var(--background-primary);
+  color: var(--text-normal);
+}
+
+/* ===== 已完成态 ===== */
+.tb-task-row .tb-task-text[data-done="true"] {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+/* ===== 任务属性弹窗美化 ===== */
+.tb-prop-modal .setting-item-heading {
+  margin-top: 14px;
+  border-bottom: 1px solid var(--background-modifier-border);
+  padding-bottom: 4px;
+}
+.tb-prop-modal .setting-item-heading:first-child {
+  margin-top: 4px;
+}
+.tb-prop-modal .setting-item-name {
+  font-weight: 600;
+}
+.tb-prop-modal .setting-item-control input[type="date"],
+.tb-prop-modal .setting-item-control input[type="time"] {
+  margin-left: 6px;
+  padding: 3px 8px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 6px;
+  background: var(--background-primary);
+  color: var(--text-normal);
+}
+.tb-prop-modal .setting-item-control input[type="number"] {
+  width: 72px;
+  padding: 3px 8px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 6px;
+  background: var(--background-primary);
+}
+.tb-quant-inputs,
+.tb-repeat-custom {
+  margin-left: 18px;
+  padding-left: 10px;
+  border-left: 2px solid var(--background-modifier-border);
+}
+.tb-quant-inputs .setting-item,
+.tb-repeat-custom .setting-item {
+  border-top: none;
+  padding-top: 6px;
+  padding-bottom: 6px;
+}

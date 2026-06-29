@@ -1,5 +1,5 @@
 {
-  "name": "obsidian-plugin",
+  "name": "obsidian-task-board",
   "version": "1.0.0",
   "description": "A new Obsidian plugin",
   "main": "main.js",
